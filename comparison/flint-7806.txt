@@ -1,5 +1,5 @@
-eta=3903/5000 nu=1 modulus=4 input_max=181 M=165 bits=256
-erasure total = [1.982254464961604606210488e-11 +/- 4.95e-36]
-S(B) = [3.4787534159902785406289449796760 +/- 4.21e-32] and S(RB) = [3.4787534135745551822833340060755 +/- 2.24e-33] bits
-cutoff-erasure coherent information = [2.4157233583456109736005443322654e-9 +/- 1.75e-41] bits/use
-Certified strict lower bound 2.4e-9 qubits/use for unassisted capacity.
+eta=3903/5000 nu=1 modulus=4 input_max=133 M=125 bits=256
+erasure total = [2.090189826764843043644054e-11 +/- 8.43e-37]
+S(B) = [3.3632830844755738116299490160676 +/- 3.20e-32] and S(RB) = [3.3632830815963746714198185698361 +/- 1.26e-32] bits
+cutoff-erasure coherent information = [2.8791991402101304462314805974784e-9 +/- 3.10e-41] bits/use
+Certified strict lower bound 2.8e-9 qubits/use for unassisted capacity.

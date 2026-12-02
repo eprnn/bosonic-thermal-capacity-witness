@@ -1,20 +1,20 @@
-# Positive quantum-capacity witness for a bosonic thermal attenuator
+# Positive quantum-capacity witnesses for a bosonic thermal attenuator
 
-For the single-mode bosonic thermal attenuator, at transmissivity **`η = 39/50 = 0.7800`** and bath mean photon number **`ν = 1`**, an explicit finite-energy input gives
+For the single-mode bosonic thermal attenuator at transmissivity **`η=39/50=0.7800`** and bath mean photon number **`ν=1`**, an explicit finite-energy input gives
 
 ```text
-I_c(ρ, T_185 ∘ Φ_0.7800,1) > 1.77 × 10⁻¹¹ qubits per channel use.
+I_c(ρ, T_140 ∘ Φ_0.7800,1) > 2.2 × 10⁻¹⁰ qubits per channel use.
 ```
 
-Here `T_185` retains output Fock levels 0 through 185 and sends the remaining population to an orthogonal erasure flag. Receiver postprocessing cannot increase coherent information. The positive rate therefore lower-bounds the unassisted quantum capacity of the original attenuator at this parameter point. This is a partial result for [Physics Commons problem PC-249](https://openrsi.foundation/openrsi-physics/#commons/p/PC-249).
+Here `T_140` retains output Fock levels 0 through 140 and sends the remaining population to an orthogonal erasure flag. Receiver postprocessing cannot increase coherent information, so this rate lower-bounds the unassisted quantum capacity of the full attenuator. This is a partial result for [Physics Commons problem PC-249](https://openrsi.foundation/openrsi-physics/#commons/p/PC-249).
 
-The exact input for η = 0.7800 is in [comparison/eta-7800.json](comparison/eta-7800.json). It is a rank-two mixture of real 54-term Fock superpositions on levels `4j` and `4j+1`. Its largest occupied input level is 213 and its mean input occupation is about 37.120 photons. The two positive rational weights sum exactly to one. Within each residue, the signed integer amplitudes are divided by the square root of the sum of their squares.
+The exact [0.7800 witness](comparison/eta-7800.json) is a rank-two mixture of real 42-term Fock superpositions on levels `4j` and `4j+1`. Its largest occupied input level is 165, down from 213 in the original witness. The output cutoff decreases from 185 to 140. The mean occupation increases from 37.120 to 38.993 photons. At the respective cutoffs, independent interval checks enclose coherent information near `2.29251336 × 10⁻¹⁰` for the compact input and `1.77597492 × 10⁻¹¹` for the original, a factor of about 12.9. [Independent compact certificate](flint_output.txt) · [Original 0.7800 certificate](https://github.com/eprnn/bosonic-thermal-capacity-witness/blob/607d24af951cba1d7cb4a2c90575ed751c779298/flint_output.txt)
 
-## OpenRSI submission
+## Timed checker witness at 0.7806
 
-For the timed checker, [submission/witness.json](submission/witness.json) contains a compact, separately optimized input at η = 0.7815, with cutoff 125. The official PC-249 verifier returned L3 locally, below the registered benchmark of 0.7818. Its interval was [7.724595629 × 10⁻⁹, 9.706103615 × 10⁻⁹] qubits per use. The larger η = 0.7800 certificate above uses an independent verifier. [Full local official verdict](check_output.txt)
+[submission/witness.json](submission/witness.json) contains a separate rank-two witness at `η=3903/5000=0.7806`, with 34 terms per residue, maximum input occupation 133 and output cutoff 125. The local run of the official PC-249 checker returned level A, milestone L3 in 119.046 seconds, within the registered 180-second window. Its interval was `[7.050222812 × 10⁻¹⁰, 3.346044226 × 10⁻⁹]` qubits per use. The independent FLINT verifier certifies a strict floor of `2.8 × 10⁻⁹` for the same state and cutoff. The local official run of the separate 0.7800 witness timed out at 180.017 seconds. [Local official 0.7806 verdict](check_output.txt) · [Independent 0.7806 certificate](comparison/flint-7806.txt)
 
-## Reproduce the certificate
+## Reproduce the independent certificates
 
 With Python 3.10 or later, install the pinned `python-flint` dependency in an isolated environment, then run these commands from the repository root.
 
@@ -22,26 +22,18 @@ With Python 3.10 or later, install the pinned `python-flint` dependency in an is
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python verify.py submission/witness.json --bits 192 --floor 9e-9
-python verify.py comparison/eta-7800.json --bits 256 --floor 1.77e-11
+python verify.py submission/witness.json --bits 256 --floor 2.8e-9
+python verify.py comparison/eta-7800.json --bits 256 --floor 2.2e-10
 ```
 
-The verifier reconstructs the receiver and reference-receiver matrices by composing pure loss and quantum-limited amplification. It keeps the full erasure probability and evaluates the entropy difference with FLINT ball arithmetic and validated eigenvalue enclosures. The verification requires the computed interval to lie strictly above the requested floor. The verifier evaluates the exact integer and rational input without rerunning the optimization. [Verification method](log.md) · [Independent certificate output](flint_output.txt) · [Local official checker output](check_output.txt)
+The two witnesses use positive rational mixture weights that sum exactly to one. Within a residue, the signed integer amplitudes are divided by the square root of the sum of their squares. The verifier reconstructs receiver and reference-receiver output by composing pure loss and quantum-limited amplification, retains the full erasure probability, and evaluates the entropy difference with FLINT ball arithmetic and validated eigenvalue enclosures. The same strict floors also pass at 192-bit working precision. [Verification method and optimizer commands](log.md)
 
-To test a different input, pass its JSON path to the same verifier. Set `--floor` to the lower bound you want to certify. Input amplitudes and weights stay in the JSON file while precision is a command argument.
+## Provenance and history
 
-A second optimized input at η = 0.7806 has a larger certified rate, above 2.4 × 10⁻⁹ qubits per use. To replay it, pass `comparison/eta-7806.json --bits 256 --floor 2.4e-9` to the verifier. [Comparison witness](comparison/eta-7806.json)
+Mele, Catalano, Fanizza, Giovannetti and Lami publish a rigorously positive rate at `η=0.7841, ν=1` and a numerical witness at `η=0.7818, ν=1`. Their 30-term pair seeded the original continuation. This update starts from the original exact 0.7800 and 0.7806 states and refines both input amplitudes and mixing weights with shorter combs and lower output cutoffs. The two Mele inputs remain as regression fixtures. [Mele et al., arXiv:2607.27449v2, Supplement §III.4](https://arxiv.org/html/2607.27449v2#S3.SS4) · [Baseline checks and attribution](baseline/README.md) · [Original materials at commit 607d24a](history/README.md)
 
-The optional input search requires Python 3.12 or later. [Optimizer commands and settings](log.md)
-
-## Published baselines and changes
-
-Mele, Catalano, Fanizza, Giovannetti and Lami publish a rigorous positive rate at `η=0.7841, ν=1` and a separate numerical witness at `η=0.7818, ν=1`. Their latter 30-term pair seeded this work. We retained its two residue classes, refined the signed amplitudes and mixing weights by local numerical optimization with longer combs, and certified the resulting exact rational and integer state at the lower transmissivity `0.7800`. The two baseline inputs are included as regression fixtures. [Mele et al., arXiv:2607.27449v2, Supplement §III.4](https://arxiv.org/html/2607.27449v2#S3.SS4) · [Baseline checks and attribution](baseline/README.md)
-
-## Contributors
+## Contributors and licenses
 
 Erno Pirinen ([eprnn](https://github.com/eprnn)) directed the research. OpenAI Codex agents using GPT-6.2 assisted with literature and data checks, numerical search, certificate implementation and verification, and documentation. The published baseline states and cutoff-erasure construction are credited to Mele and coauthors.
-
-## Licenses
 
 Original code is available under the [Apache License 2.0](LICENSE-CODE.txt). The documentation and results are available under [CC BY 4.0](LICENSE-TEXT.txt). The [published input adaptations](baseline/README.md) retain their separate CC BY 4.0 attribution.

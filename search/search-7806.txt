@@ -1,0 +1,3 @@
+seed rate=-5.464773945513041e-06 gradient direction=0.0003658441 finite differences=[np.float64(0.0003655784070148066), np.float64(0.0003658681752268596), np.float64(0.0003658595154584684)]
+local Hessian spectrum from -59.5119 to 0.0500053
+best=2.879200972398331e-09 iterations=1200 evaluations=1334 termination=STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT elapsed=6.575s

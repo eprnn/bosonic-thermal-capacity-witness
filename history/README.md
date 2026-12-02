@@ -1,0 +1,7 @@
+# Original witness materials
+
+The original inputs and results are archived here unchanged. The source is the [repository at commit 607d24af951cba1d7cb4a2c90575ed751c779298](https://github.com/eprnn/bosonic-thermal-capacity-witness/tree/607d24af951cba1d7cb4a2c90575ed751c779298). The corresponding compact inputs and certificate commands are described in the [current README](../README.md).
+
+- **0.7800, 54 terms per residue, cutoff 185.** [Original input](eta-7800.json) and [independent certificate](flint-7800.txt). [Pinned original witness](https://github.com/eprnn/bosonic-thermal-capacity-witness/blob/607d24af951cba1d7cb4a2c90575ed751c779298/comparison/eta-7800.json)
+- **0.7806, 46 terms per residue, cutoff 165.** [Original input](eta-7806.json) and [independent certificate](flint-7806.txt). [Pinned original witness](https://github.com/eprnn/bosonic-thermal-capacity-witness/blob/607d24af951cba1d7cb4a2c90575ed751c779298/comparison/eta-7806.json)
+- **0.7815, 35 terms per residue, cutoff 125.** [Original submission input](submission-eta-7815.json), [independent certificate](flint-7815.txt) and [local official output](check-output-eta-7815.txt). [Pinned original submission](https://github.com/eprnn/bosonic-thermal-capacity-witness/blob/607d24af951cba1d7cb4a2c90575ed751c779298/submission/witness.json) · [Pinned local official output](https://github.com/eprnn/bosonic-thermal-capacity-witness/blob/607d24af951cba1d7cb4a2c90575ed751c779298/check_output.txt)
